@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf8'?>
+<odoo>
+
+    <!-- Danh sách báo cáo chấm công -->
+    <record id="view_attendance_report_list" model="ir.ui.view">
+        <field name="name">hr.attendance.report.list</field>
+        <field name="model">hr.attendance</field>
+
+        <field name="arch" type="xml">
+            <list string="Báo cáo chấm công" create="false" edit="false" delete="false">
+
+                <field name="employee_id"/>
+
+                <!-- Ca được lưu riêng cho từng lượt -->
+                <field name="ten_ca_snapshot"/>
+                <field name="ngay_ca"/>
+
+                <field name="gio_bat_dau_snapshot" widget="float_time"/>
+
+                <field name="gio_ket_thuc_snapshot" widget="float_time"/>
+
+                <!-- Giờ chấm công thực tế -->
+                <field name="check_in"/>
+                <field name="check_out"/>
+                <field name="worked_hours" sum="Tổng"/>
+
+                <!-- Kết quả chấm công -->
+                <field name="phut_di_som" sum="Tổng"/>
+                <field name="phut_di_tre" sum="Tổng"/>
+                <field name="phut_ve_som" sum="Tổng"/>
+                <field name="phut_ve_tre" sum="Tổng"/>
+                <field name="ket_qua_cham_cong"/>
+
+                <field name="trang_thai_ca" optional="hide"/>
+
+            </list>
+        </field>
+    </record>
+
+    <!-- Tìm kiếm báo cáo -->
+    <record id="view_attendance_report_search" model="ir.ui.view">
+        <field name="name">hr.attendance.report.search</field>
+        <field name="model">hr.attendance</field>
+
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm báo cáo">
+                <field name="employee_id"/>
+                <field name="ten_ca_snapshot"/>
+                <field name="ngay_ca"/>
+                <field name="check_in"/>
+            <filter name="late" string="Đi trễ" domain="[('phut_di_tre', '&gt;', 0)]"/><separator/><filter name="early" string="Về sớm" domain="[('phut_ve_som', '&gt;', 0)]"/><separator/><filter name="open" string="Chưa chấm công ra" domain="[('check_out', '=', False)]"/><separator/><filter name="no_shift" string="Chưa có ca" domain="[('trang_thai_ca', '=', 'no_shift')]"/><separator/><filter name="legacy" string="Dữ liệu cũ chưa lưu ca" domain="[('trang_thai_ca', '=', 'legacy')]"/><separator/><filter name="group_employee" string="Nhân viên" context="{'group_by': 'employee_id'}"/><filter name="group_month" string="Tháng" context="{'group_by': 'ngay_ca:month'}"/><filter name="group_shift" string="Ca đã lưu" context="{'group_by': 'ten_ca_snapshot'}"/></search>
+        </field>
+    </record>
+
+    <!-- Mở màn hình thống kê và báo cáo -->
+    <record id="action_attendance_report" model="ir.actions.act_window">
+        <field name="name">Thống kê và báo cáo</field>
+        <field name="res_model">hr.attendance</field>
+        <field name="view_mode">list,pivot,graph</field>
+
+        <field name="view_id" ref="view_attendance_report_list"/>
+
+        <field name="search_view_id" ref="view_attendance_report_search"/>
+    </record>
+
+</odoo>

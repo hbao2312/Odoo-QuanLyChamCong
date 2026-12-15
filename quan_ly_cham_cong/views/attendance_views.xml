@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Danh sách lịch sử chấm công -->
+    <record id="view_lich_su_cham_cong_list" model="ir.ui.view">
+        <field name="name">hr.attendance.lich.su.list</field>
+        <field name="model">hr.attendance</field>
+
+        <field name="arch" type="xml">
+            <list string="Lịch sử chấm công">
+
+                <field name="employee_id"/>
+
+                <!-- Ca được lưu riêng cho từng lượt -->
+                <field name="ten_ca_snapshot"/>
+                <field name="ngay_ca"/>
+
+                <field
+                    name="gio_bat_dau_snapshot"
+                    widget="float_time"
+                />
+
+                <field
+                    name="gio_ket_thuc_snapshot"
+                    widget="float_time"
+                />
+
+                <!-- Giờ chấm công thực tế -->
+                <field name="check_in"/>
+                <field name="check_out"/>
+                <field name="worked_hours"/>
+
+                <!-- Kết quả so sánh với ca đã lưu -->
+                <field name="phut_di_som"/>
+                <field name="phut_di_tre"/>
+                <field name="phut_ve_som"/>
+                <field name="phut_ve_tre"/>
+                <field name="ket_qua_cham_cong"/>
+
+                <field
+                    name="trang_thai_ca"
+                    optional="hide"
+                />
+
+            </list>
+        </field>
+    </record>
+
+    <!-- Mở màn hình lịch sử chấm công -->
+    <record
+        id="action_lich_su_cham_cong_custom"
+        model="ir.actions.act_window"
+    >
+        <field name="name">Lịch sử chấm công</field>
+        <field name="res_model">hr.attendance</field>
+        <field name="view_mode">list,form</field>
+        <field
+            name="view_id"
+            ref="view_lich_su_cham_cong_list"
+        />
+    </record>
+
+</odoo>

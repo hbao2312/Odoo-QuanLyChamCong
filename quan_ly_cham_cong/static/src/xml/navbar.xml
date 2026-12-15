@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Áp dụng giao diện riêng khi mở Quản lý chấm công. -->
+    <t t-name="quan_ly_cham_cong.NavBar"
+       t-inherit="web.NavBar"
+       t-inherit-mode="extension">
+
+        <xpath expr="//nav[contains(@class, 'o_main_navbar')]"
+               position="attributes">
+            <attribute name="t-att-class">
+                {
+                    'o_cham_cong_navbar':
+                        this.currentApp &amp;&amp;
+                        this.currentApp.xmlid ===
+                        'quan_ly_cham_cong.menu_quan_ly_cham_cong'
+                }
+            </attribute>
+        </xpath>
+
+    </t>
+
+</templates>

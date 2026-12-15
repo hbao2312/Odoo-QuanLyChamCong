@@ -1,0 +1,144 @@
+/* Thanh điều hướng riêng cho ứng dụng Chấm công nhân sự. */
+.o_main_navbar.o_cham_cong_navbar {
+    --NavBar-background: #142d4e;
+    --NavBar-color: #ffffff;
+    --NavBar-entry-backgroundColor: transparent;
+    --NavBar-entry-hover-backgroundColor: #29486c;
+    --NavBar-entry-active-backgroundColor: #365e89;
+    background: #142d4e !important;
+    color: #ffffff;
+    border-bottom: 1px solid #29486c;
+    box-shadow: 0 3px 12px rgb(15 35 60 / 15%);
+    padding-inline: 12px;
+}
+
+.o_cham_cong_navbar .o_menu_brand {
+    align-items: center;
+    gap: 10px;
+    color: #ffffff !important;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    padding-inline: 12px 22px;
+    white-space: nowrap;
+}
+
+.o_cham_cong_navbar .o_menu_brand::before {
+    content: "";
+    width: 23px;
+    height: 23px;
+    flex: 0 0 23px;
+    background: center / contain no-repeat url("/quan_ly_cham_cong/static/src/img/clock.svg");
+}
+
+/* Padding được Odoo tính khi tự gom menu vào nút More.
+   Không dùng gap/margin ngang để tránh sai phép đo chiều rộng. */
+.o_cham_cong_navbar .o_menu_sections > .o_nav_entry,
+.o_cham_cong_navbar .o_menu_sections > button,
+.o_cham_cong_navbar .o_menu_sections_more > button {
+    color: #e3edf9 !important;
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    padding-inline: 13px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.o_cham_cong_navbar .o_menu_sections > .o_nav_entry:hover,
+.o_cham_cong_navbar .o_menu_sections > button:hover,
+.o_cham_cong_navbar .o_menu_sections_more > button:hover {
+    color: #ffffff !important;
+    background: #29486c !important;
+}
+
+.o_cham_cong_navbar .o_menu_sections > .o_nav_entry.o_cc_selected {
+    color: #ffffff !important;
+    background: #365e89 !important;
+    box-shadow: inset 0 -3px 0 #75c9ff;
+}
+
+.o_cham_cong_navbar .o_navbar_apps_menu > button,
+.o_cham_cong_navbar .o_menu_toggle,
+.o_cham_cong_navbar .o_menu_systray > div > button {
+    color: #ffffff !important;
+    background-color: transparent;
+}
+
+.o_cham_cong_navbar :is(a, button):focus-visible {
+    outline: 2px solid #a5dcff !important;
+    outline-offset: -3px;
+}
+
+/* Dropdown More và menu di động được Odoo đưa ra ngoài navbar. */
+.o-dropdown--menu [data-menu-xmlid^="quan_ly_cham_cong."].o_cc_selected,
+.o_app_menu_sidebar [data-menu-xmlid^="quan_ly_cham_cong."].o_cc_selected {
+    color: #173b64 !important;
+    background: #e6f0fb !important;
+    box-shadow: inset 3px 0 0 #387bb8;
+    font-weight: 600;
+}
+
+@media (max-width: 1199px) {
+    .o_cham_cong_navbar .o_menu_brand {
+        font-size: 16px;
+        padding-inline: 8px 12px;
+    }
+    .o_cham_cong_navbar .o_menu_sections > .o_nav_entry {
+        padding-inline: 10px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_cham_cong_navbar .o_menu_sections > .o_nav_entry {
+        transition: none;
+    }
+}
+
+/* Nhóm menu xổ xuống: dùng Dropdown gốc của Odoo. */
+.o_main_navbar.o_cham_cong_navbar .o_menu_sections button[data-menu-xmlid^="quan_ly_cham_cong.menu_nhom_"]::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 10px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+}
+.o_main_navbar.o_cham_cong_navbar .o_menu_sections button.o_cc_group_selected,
+.o_main_navbar.o_cham_cong_navbar .o_menu_sections button[aria-expanded="true"] {
+    color: #fff !important;
+    background: #365e89 !important;
+    box-shadow: inset 0 -3px 0 #75c9ff;
+}
+.o-dropdown--menu:has([data-menu-xmlid^="quan_ly_cham_cong."]) {
+    padding: 8px;
+    border: 1px solid #dbe5f0;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(20, 45, 78, 0.16);
+}
+.o-dropdown--menu [data-menu-xmlid^="quan_ly_cham_cong."] {
+    border-radius: 6px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+.o-dropdown--menu [data-menu-xmlid^="quan_ly_cham_cong."]:hover {
+    background: #edf4fc;
+    color: #142d4e;
+}
+
+@media (max-width: 767px) {
+    .o_cham_cong_navbar .o_menu_brand {
+        min-width: 0;
+        max-width: 45vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 14px;
+        padding-inline: 4px;
+    }
+    .o_main_navbar.o_cham_cong_navbar { padding-inline: 4px; }
+}

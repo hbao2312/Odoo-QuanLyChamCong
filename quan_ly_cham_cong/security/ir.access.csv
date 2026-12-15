@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_quan_ly_ca_lam_viec,Xem ca,quan.ly.ca.lam.viec,base.group_user,r,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_ca_manager,Quan ly ca,quan.ly.ca.lam.viec,hr_attendance.group_hr_attendance_manager,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_phan_ca_own,Xem lich ca ca nhan,quan.ly.phan.ca,base.group_user,r,"[('employee_id.user_id', '=', user.id), ('company_id', 'in', company_ids)]"
+access_phan_ca_manager,Quan ly phan ca,quan.ly.phan.ca,hr_attendance.group_hr_attendance_manager,crud,"[('company_id', 'in', company_ids)]"
+access_dieu_chinh_own,Yeu cau ca nhan,quan.ly.dieu.chinh,base.group_user,cr,"[('employee_id.user_id', '=', user.id), ('company_id', 'in', company_ids)]"
+access_dieu_chinh_manager,Duyet yeu cau,quan.ly.dieu.chinh,hr_attendance.group_hr_attendance_manager,cru,"[('company_id', 'in', company_ids)]"

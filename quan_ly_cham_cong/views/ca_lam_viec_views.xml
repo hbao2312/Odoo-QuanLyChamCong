@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf8'?>
+<odoo>
+
+    <record id="view_ca_lam_viec_list" model="ir.ui.view">
+        <field name="name">quan.ly.ca.lam.viec.list</field>
+        <field name="model">quan.ly.ca.lam.viec</field>
+
+        <field name="arch" type="xml">
+            <list string="Ca làm việc">
+                <field name="name"/>
+                <field name="gio_bat_dau" widget="float_time"/>
+                <field name="gio_ket_thuc" widget="float_time"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ca_lam_viec_form" model="ir.ui.view">
+        <field name="name">quan.ly.ca.lam.viec.form</field>
+        <field name="model">quan.ly.ca.lam.viec</field>
+
+        <field name="arch" type="xml">
+            <form string="Ca làm việc">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="gio_bat_dau" widget="float_time"/>
+                        <field name="gio_ket_thuc" widget="float_time"/>
+                        <field name="mo_ta"/>
+                    <field name="active"/><field name="company_id" groups="base.group_multi_company"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ca_lam_viec" model="ir.actions.act_window">
+        <field name="name">Ca làm việc</field>
+        <field name="res_model">quan.ly.ca.lam.viec</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
